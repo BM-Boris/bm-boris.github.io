@@ -3,7 +3,7 @@
     {
       "id": "pseudobulk-first-single-cell",
       "title": "Pseudobulk First for Single-Cell Differential Expression",
-      "date": "2026-05-01",
+      "date": "2026-10-04",
       "category": "Single-Cell Analysis",
       "excerpt": "Why sample-level pseudobulk is usually the cleanest default for replicated single-cell differential expression.",
       "content": [
@@ -129,7 +129,7 @@
     {
       "id": "design-first-multiomics-integration",
       "title": "A Design-First Strategy for Multi-Omics Integration",
-      "date": "2026-05-01",
+      "date": "2026-09-07",
       "category": "Multi-Omics",
       "excerpt": "A short decision guide for choosing MOFA+, DIABLO, WNN, or MultiVI from the study design.",
       "content": [
