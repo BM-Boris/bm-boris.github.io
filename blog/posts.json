@@ -1,389 +1,311 @@
 {
   "posts": [
     {
-      "id": "pseudobulk-first-single-cell",
-      "title": "Pseudobulk First for Single-Cell Differential Expression",
-      "date": "2026-10-04",
-      "category": "Single-Cell Analysis",
-      "excerpt": "Why sample-level pseudobulk is usually the cleanest default for replicated single-cell differential expression.",
+      "id": "ulri-cbd-personal-care",
+      "title": "What’s in a CBD Lotion? A Short Film from ULRI",
+      "date": "2026-12-15",
+      "category": "Video · 1:43",
+      "excerpt": "UL Research Institutes highlights our work at Emory on the chemistry of CBD personal care products.",
+      "youtubeId": "L8wazOt9VtM",
+      "url": "https://lnkd.in/p/e2iF2Mae",
+      "urlLabel": "My LinkedIn post",
       "content": [
         {
-          "type": "heading",
-          "text": "Core idea"
+          "type": "paragraph",
+          "text": "Imagine two bottles of lotion. One contains CBD extracted from a plant. The other contains synthetic CBD. How much does that distinction tell you about what else is in the bottle?"
         },
         {
           "type": "paragraph",
-          "text": "For condition-level differential expression in single-cell RNA-seq, the biological replicate is the donor, animal, well, organoid, or sample. Cells are nested measurements inside that replicate. Treating every cell as independent can make p-values look stronger than the biological evidence really is."
+          "text": "You can read the ingredient list in a few seconds. Figuring out which trace chemicals are present in the finished product takes a lot more work."
         },
         {
           "type": "paragraph",
-          "text": "Pseudobulk keeps the inference aligned with the experiment. After QC and annotation, raw counts are summed for each sample-by-cell-type pair. Each cell type then becomes a familiar bulk RNA-seq problem where edgeR or DESeq2 can model counts, covariates, batches, and contrasts directly."
-        },
-        {
-          "type": "heading",
-          "text": "Method fit"
-        },
-        {
-          "type": "table",
-          "columns": [
-            "Approach",
-            "Best use",
-            "Caution"
-          ],
-          "rows": [
-            [
-              "Cell-level marker tests",
-              "Cluster annotation and exploratory markers",
-              "Weak fit for condition-level inference"
-            ],
-            [
-              "Pseudobulk + edgeR",
-              "Replicated DE within cell types",
-              "Needs raw counts and real biological replicates"
-            ],
-            [
-              "Pseudobulk + DESeq2",
-              "Stable lab workflows and familiar reports",
-              "Still depends on filtering and correct design"
-            ],
-            [
-              "Cell-level mixed models",
-              "Sensitivity analysis for special cases",
-              "More tuning and compute; not usually the default"
-            ]
-          ]
-        },
-        {
-          "type": "heading",
-          "text": "Practical workflow"
+          "text": "In 2024, Xin Hu at Emory University received a Discoveries in Safety grant from UL Research Institutes (ULRI). Our team has been working with ULRI’s Chemical Insights Research Institute to examine hundreds of personal care products for chemicals of concern, including heavy metals."
         },
         {
           "type": "paragraph",
-          "text": "Keep raw integer counts in a dedicated layer, finish cell annotation before testing, and check that every condition has enough biological replication. Weak cell types should be filtered before interpretation, not explained away after the model."
+          "text": "I work on the bioinformatics side. A single product can generate a long list of chemical signals. Which ones can we confidently match to a compound? Which ones need a closer look?"
         },
         {
           "type": "paragraph",
-          "text": "Aggregate raw counts, align sample metadata, filter low-information genes, then run edgeR quasi-likelihood or DESeq2 with the design formula that matches the study. Useful covariates often include batch, donor, sex, time point, exposure group, or sequencing run."
-        },
-        {
-          "type": "paragraph",
-          "text": "Interpret the result above the gene-list level. In exposure biology, the strongest stories usually come from affected programs: oxidative stress, xenobiotic metabolism, inflammation, mitochondrial function, unfolded protein response, or cell-cycle shifts in specific populations."
-        },
-        {
-          "type": "heading",
-          "text": "Minimal snippets"
-        },
-        {
-          "type": "table",
-          "columns": [
-            "Task",
-            "Snippet"
-          ],
-          "rows": [
-            [
-              "Aggregate in scanpy",
-              "Python: `pb = sc.get.aggregate(adata, by=['sample','cell_type'], func='sum', layer='counts')`"
-            ],
-            [
-              "Aggregate with decoupler",
-              "Python: `pb = dc.pp.pseudobulk(adata, sample_col='sample', groups_col='cell_type', layer='counts', mode='sum')`"
-            ],
-            [
-              "edgeR",
-              "R: `fit <- glmQLFit(y, design); res <- glmQLFTest(fit, coef='conditionexposed')`"
-            ],
-            [
-              "DESeq2",
-              "R: `dds <- DESeq(dds); res <- results(dds, contrast=c('condition','exposed','control'))`"
-            ]
-          ]
-        },
-        {
-          "type": "heading",
-          "text": "Takeaways"
-        },
-        {
-          "type": "list",
-          "items": [
-            "Use the sample or donor as the unit of inference.",
-            "Sum raw counts by sample and cell type.",
-            "Filter weak cell types before making biological claims.",
-            "Use edgeR or DESeq2 as the primary model.",
-            "Translate DE into pathways or regulator activity."
-          ]
-        },
-        {
-          "type": "heading",
-          "text": "References"
-        },
-        {
-          "type": "list",
-          "items": [
-            "Squair JW et al. Confronting false discoveries in single-cell differential expression. Nature Communications, 2021. https://doi.org/10.1038/s41467-021-25960-2",
-            "Crowell HL et al. muscat detects subpopulation-specific state transitions. Nature Communications, 2020. https://doi.org/10.1038/s41467-020-19894-4",
-            "Single-cell best practices: Differential gene expression analysis. https://www.sc-best-practices.org/conditions/differential_gene_expression.html"
-          ]
+          "text": "ULRI released the film on December 11 as part of its Discoveries in Safety series. Thanks to Xin and our colleagues at Emory and ULRI for this collaboration."
         }
+      ],
+      "links": [
+        ["ULRI’s original LinkedIn post", "https://www.linkedin.com/feed/update/urn:li:activity:7538634775356481536/"],
+        ["Discoveries in Safety grants", "https://ul.org/about/grants/"]
       ]
     },
     {
-      "id": "design-first-multiomics-integration",
-      "title": "A Design-First Strategy for Multi-Omics Integration",
-      "date": "2026-09-07",
-      "category": "Multi-Omics",
-      "excerpt": "A short decision guide for choosing MOFA+, DIABLO, WNN, or MultiVI from the study design.",
+      "id": "pseudobulk-first-single-cell",
+      "title": "What Wnt2 Reveals About the Developing Lung",
+      "date": "2026-10-04",
+      "updated": "2026-12-16",
+      "category": "Single-Cell Biology",
+      "excerpt": "After exposure to cadmium and arsenic, a larger share of the cells we sampled belonged to a group known for making Wnt2. Yet we detected Wnt2 less often across the sample. Here’s how both can happen.",
       "content": [
         {
-          "type": "heading",
-          "text": "Core idea"
-        },
-        {
           "type": "paragraph",
-          "text": "Multi-omics integration should start with the study design, not with the software. The key questions are simple: are modalities measured on the same samples, the same cells, or partly missing across batches? Is the goal discovery, prediction, clustering, imputation, or mechanism?"
-        },
-        {
-          "type": "paragraph",
-          "text": "Once those constraints are clear, method choice becomes easier. MOFA+ is useful for unsupervised factor discovery in matched datasets. DIABLO is better when labels are known and the goal is a compact predictive signature. WNN is a strong default for paired multimodal single-cell clustering. MultiVI is useful when paired and unpaired RNA/ATAC data need one latent space."
+          "text": "A lung starts taking shape long before it takes its first breath. One question in our study was whether exposure to cadmium and arsenic during pregnancy changes the mix of cells building that lung. We looked at mouse embryos twelve days into development."
         },
         {
           "type": "heading",
-          "text": "Method fit"
+          "text": "A group of cells and the gene we use to recognize it"
         },
         {
-          "type": "table",
-          "columns": [
-            "Method",
-            "Best fit",
-            "Caution"
-          ],
-          "rows": [
-            [
-              "MOFA+",
-              "Unsupervised factors across matched omics layers",
-              "Not a classifier; covariate checks still matter"
+          "type": "paragraph",
+          "text": "Some cells in a developing lung haven’t specialized yet. One group we found consisted of early cells that can give rise to several kinds of supporting tissue. These cells tend to make Wnt2, a signal that helps direct lung development. In our paper, this group is labeled “cluster 8.” It accounted for a larger share of the nuclei we sampled after exposure."
+        },
+        {
+          "type": "paragraph",
+          "text": "We assigned nuclei to groups using patterns across many genes and information about how accessible their DNA was. Wnt2 helps identify this group, but other groups make it too. That’s why asking how many nuclei belong to the group and asking how often we detect Wnt2 across the whole sample can give different answers."
+        },
+        {
+          "type": "heading",
+          "text": "How often did we actually see Wnt2?"
+        },
+        {
+          "type": "paragraph",
+          "text": "The public sequencing data let us count the nuclei with at least one detected molecule of Wnt2 RNA. There were 1,597 in the exposed group and 1,636 in the control group. Because the exposed group had more nuclei overall, Wnt2 showed up in a smaller share of them."
+        },
+        {
+          "type": "paragraph",
+          "text": "The bars show that share in each group. Use the buttons to require one, two or three detected molecules per nucleus. At every cutoff, we detected Wnt2 in a smaller share of the exposed nuclei."
+        },
+        {
+          "type": "detection",
+          "title": "How often did we detect Wnt2 RNA?",
+          "control": "Minimum number of Wnt2 RNA molecules counted per nucleus",
+          "initial": "1 or more",
+          "series": {
+            "1 or more": [
+              [
+                1636,
+                4871
+              ],
+              [
+                1597,
+                6046
+              ]
             ],
-            [
-              "DIABLO",
-              "Supervised cross-omics signatures",
-              "Needs careful tuning and validation"
+            "2 or more": [
+              [
+                885,
+                4871
+              ],
+              [
+                711,
+                6046
+              ]
             ],
-            [
-              "WNN",
-              "Paired multimodal single-cell clustering",
-              "Best for graph analysis, not every integration task"
-            ],
-            [
-              "MultiVI",
-              "RNA/ATAC integration with missing modalities",
-              "More compute and model discipline required"
+            "3 or more": [
+              [
+                555,
+                4871
+              ],
+              [
+                324,
+                6046
+              ]
             ]
-          ]
+          }
         },
         {
           "type": "heading",
-          "text": "Practical workflow"
+          "text": "Did exposure change how lung cells mature?"
         },
         {
           "type": "paragraph",
-          "text": "Run unimodal QC first: PCA or UMAP per modality, sample clustering, missingness summaries, batch diagnostics, and basic differential checks. Integration should solve a defined problem, not hide a weak assay or an unresolved batch effect."
+          "text": "A larger share of cells in the exposed samples may have stayed in an early stage of development. In the control lungs, the data suggest a path from early supporting cells to fibroblasts, which help build the tissue around the airways. After exposure, we could no longer see that path in the data (Figure 4D in the paper)."
         },
         {
           "type": "paragraph",
-          "text": "For matched bulk studies, normalize each view appropriately and check whether latent factors track biology rather than run date. For supervised models, reserve validation data. For single-cell multimodal data, ask whether integration improves annotation and interpretation, not just whether the embedding looks smooth."
+          "text": "One group of fibroblasts took up a smaller share of the exposed sample and also showed lower levels of Wnt2 RNA. Together, these changes could explain why we detected Wnt2 less often overall. Following individual cells over time would help confirm whether their maturation changed."
+        },
+        {
+          "type": "paragraph",
+          "text": "The RNA counts show how often Wnt2 was detected across all the nuclei. Working out how much each cell group contributed requires the original group assignments. We also pooled the lungs before sequencing, so these data tell us what was in each pool and leave open how much individual embryos varied."
         },
         {
           "type": "heading",
-          "text": "Minimal snippets"
+          "text": "Run the count"
         },
         {
-          "type": "table",
-          "columns": [
-            "Task",
-            "Snippet"
-          ],
-          "rows": [
-            [
-              "MOFA2",
-              "R: `MOFAobject <- create_mofa(list(rna=rna, prot=prot, metab=metab)); MOFAobject <- run_mofa(MOFAobject)`"
-            ],
-            [
-              "DIABLO",
-              "R: `fit <- block.splsda(X=data_blocks, Y=meta$condition, ncomp=2, design=design)`"
-            ],
-            [
-              "Seurat WNN",
-              "R: `obj <- FindMultiModalNeighbors(obj, reduction.list=list('pca','apca'), dims.list=list(1:30,1:18))`"
-            ],
-            [
-              "MultiVI",
-              "Python: `model = scvi.model.MULTIVI(mdata); model.train(); latent = model.get_latent_representation()`"
-            ]
-          ]
+          "type": "paragraph",
+          "text": "Download the two filtered HDF5 files from UNC Dataverse and run the script in the same folder. It finds the Wnt2 row in each file and counts how many nuclei reach each cutoff. The run used h5py 3.10.0, NumPy 1.23.5 and SciPy 1.11.4."
         },
         {
-          "type": "heading",
-          "text": "Takeaways"
-        },
-        {
-          "type": "list",
-          "items": [
-            "Choose the method from data geometry and question.",
-            "Use MOFA+ for matched unsupervised factor discovery.",
-            "Use DIABLO for supervised signatures tied to an outcome.",
-            "Use WNN for paired multimodal single-cell clustering.",
-            "Use MultiVI when missing RNA/ATAC modalities matter."
-          ]
-        },
-        {
-          "type": "heading",
-          "text": "References"
-        },
-        {
-          "type": "list",
-          "items": [
-            "Argelaguet R et al. MOFA+: a statistical framework for multi-modal data integration. Genome Biology, 2020. https://doi.org/10.1186/s13059-020-02015-1",
-            "Singh A et al. DIABLO: an integrative approach for multi-omics assays. Bioinformatics, 2019. https://doi.org/10.1093/bioinformatics/bty1054",
-            "Hao Y et al. Integrated analysis of multimodal single-cell data. Cell, 2021. https://doi.org/10.1016/j.cell.2021.04.048",
-            "Ashuach T et al. MultiVI. Nature Methods, 2023. https://doi.org/10.1038/s41592-023-01909-9"
-          ]
+          "type": "python",
+          "file": "wnt2.py"
         }
+      ],
+      "links": [
+        [
+          "Our paper · Figure 2",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC12880860/"
+        ],
+        [
+          "RNA and ATAC data · UNC Dataverse",
+          "https://doi.org/10.15139/S3/RCDYWC"
+        ]
       ]
     },
     {
       "id": "reproducible-omics-pipeline-blueprint",
-      "title": "Building a Reproducible Omics Pipeline That Survives Review",
+      "title": "Did Male and Female Mouse Lungs Respond the Same Way?",
       "date": "2026-05-01",
-      "category": "Reproducibility",
-      "excerpt": "A compact blueprint for moving an omics analysis from notebook to citable workflow.",
+      "updated": "2026-12-16",
+      "category": "Metabolomics",
+      "excerpt": "A closer look at all 71 lung samples from our Rodin paper shows how one chemical signal changed. The biggest shift was in males at the highest dose.",
       "content": [
         {
+          "type": "paragraph",
+          "text": "When we measure chemicals in a lung, combining all the samples at each dose can blur a change that shows up mostly in one sex. In our Rodin paper, we compared lung samples from female and male mice after exposure to cadmium and arsenic through gestation and lactation. There were three doses, including an unexposed control, so we could compare six groups."
+        },
+        {
           "type": "heading",
-          "text": "Core idea"
+          "text": "Look at the same signal in all six groups"
         },
         {
           "type": "paragraph",
-          "text": "A notebook that works on one machine is not yet a reproducible pipeline. A review-ready analysis needs explicit inputs, explicit outputs, locked software, and a way to rerun the workflow on another machine without guessing."
+          "text": "The analysis looked for signals whose response to dose differed between males and females. The clearest example in the rerun was a peak labeled m/z 205.1183 in the data. That number identifies the signal by its mass-to-charge ratio. The plot shows how strong it was in each sample after processing the measurements."
+        },
+        {
+          "type": "interaction",
+          "groups": {
+            "Control": {
+              "Female": [
+                0.12567,
+                0.276236,
+                0.207161,
+                0.213002,
+                0.265834,
+                0.073557,
+                0.224105,
+                0.229327,
+                0.101198,
+                0.266715,
+                0.151401,
+                0.083082
+              ],
+              "Male": [
+                0.566936,
+                0.438666,
+                0.55602,
+                0.590782,
+                0.464585,
+                0.564906,
+                0.496989,
+                0.595723,
+                0.55602,
+                0.453674
+              ]
+            },
+            "Low": {
+              "Female": [
+                0.112828,
+                0.226183,
+                0.180493,
+                0.152958,
+                0.130035,
+                0.135069,
+                0.190566,
+                0.114817,
+                0.101425,
+                0.211704
+              ],
+              "Male": [
+                0.464069,
+                0.554315,
+                0.488455,
+                0.580513,
+                0.5429,
+                0.491774,
+                0.461593,
+                0.511561,
+                0.51263,
+                0.496989
+              ]
+            },
+            "High": {
+              "Female": [
+                0.311609,
+                0.150464,
+                0.231292,
+                0.295539,
+                0.147231,
+                0.191848,
+                0.178295,
+                0.14599,
+                0.109571,
+                0.184615,
+                0.278359,
+                0.235873,
+                0.227612,
+                0.150772
+              ],
+              "Male": [
+                1.835645,
+                2.267639,
+                1.495134,
+                1.914929,
+                2.008668,
+                1.590972,
+                1.753924,
+                1.53353,
+                1.884561,
+                2.059099,
+                1.69302,
+                1.572401,
+                1.655366,
+                1.986139,
+                2.037234
+              ]
+            }
+          }
         },
         {
           "type": "paragraph",
-          "text": "The goal is not to over-engineer every project. The goal is to make the analysis portable enough that collaborators, reviewers, and future lab members can regenerate the main results from a stable command and documented environment."
+          "text": "Start with the male rows. The control and low-dose dots sit in roughly the same place. At the highest dose, even the lowest male value is higher than every male control. Now look at the female rows. The highest-dose and control dots overlap. The response to dose depends on sex for this signal, which is what we mean by a dose-by-sex interaction."
         },
         {
           "type": "heading",
-          "text": "Core components"
-        },
-        {
-          "type": "table",
-          "columns": [
-            "Component",
-            "Role",
-            "Best when"
-          ],
-          "rows": [
-            [
-              "Snakemake",
-              "Rule-based workflow engine",
-              "Paper pipelines and analysis-first lab projects"
-            ],
-            [
-              "Nextflow",
-              "Portable process workflow engine",
-              "HPC, cloud, and shared pipelines"
-            ],
-            [
-              "conda-lock",
-              "Exact package resolution",
-              "The same environment must rebuild later"
-            ],
-            [
-              "Docker or Apptainer",
-              "Portable runtime",
-              "CI, local development, or HPC deployment"
-            ],
-            [
-              "CI and DOI release",
-              "Trust and citation layer",
-              "Shared or manuscript-linked software"
-            ]
-          ]
-        },
-        {
-          "type": "heading",
-          "text": "Practical workflow"
+          "text": "What this tells us about the lungs"
         },
         {
           "type": "paragraph",
-          "text": "Start with a notebook that already works. Move repeated logic into scripts. Put those scripts behind Snakemake or Nextflow rules. Lock the environment. Add a small test dataset. Run that test in CI. Tag a stable release and archive it with a DOI."
+          "text": "At the highest dose, some parts of lung chemistry may respond differently in males and females. The peak above shows what that looks like in individual samples. Averaging males and females together would blur the strong shift in males."
         },
         {
           "type": "paragraph",
-          "text": "Snakemake is often the lowest-friction choice for a lab analysis becoming a paper workflow. Nextflow is stronger when the pipeline needs to run across clusters, cloud systems, or many users. The best choice is the one your team can maintain."
+          "text": "Looking across the signals that responded differently, the paper found that more than expected matched a pathway that processes sugars called sialic acids. That gives us a specific biological process to investigate next. We’d need more chemical evidence to identify the compound behind the peak shown here."
+        },
+        {
+          "type": "heading",
+          "text": "Reproduce the plot"
         },
         {
           "type": "paragraph",
-          "text": "Testing should be small and automatic. A miniature dataset that finishes quickly is enough to catch broken paths, changed dependencies, and accidental output changes before they reach a manuscript analysis."
+          "text": "Download features.csv and class_labels.csv from the linked data directory. In Rodin 1.9.28, the script uses the default preprocessing and runs a two-way ANOVA to check whether the effect of dose differs by sex. The paper’s cutoff was an unadjusted interaction p-value below 0.01. The script picks the peak with the smallest p-value and prints the values behind every dot on the plot. The run used pandas 2.3.1, SciPy 1.11.4 and statsmodels 0.13.2."
         },
         {
-          "type": "heading",
-          "text": "Minimal snippets"
-        },
-        {
-          "type": "table",
-          "columns": [
-            "Task",
-            "Snippet"
-          ],
-          "rows": [
-            [
-              "Run Snakemake",
-              "CLI: `snakemake -j 4 --use-conda`"
-            ],
-            [
-              "Lock environment",
-              "CLI: `conda-lock -f environment.yml -p linux-64 -p osx-arm64`"
-            ],
-            [
-              "Install lockfile",
-              "CLI: `conda-lock install -n omics-pipeline conda-lock.yml`"
-            ],
-            [
-              "Build HPC container",
-              "CLI: `apptainer build omics.sif apptainer.def`"
-            ],
-            [
-              "Archive release",
-              "GitHub plus Zenodo: tag a release, archive it, and cite the DOI"
-            ]
-          ]
-        },
-        {
-          "type": "heading",
-          "text": "Takeaways"
-        },
-        {
-          "type": "list",
-          "items": [
-            "Move repeated notebook logic into scripts.",
-            "Use one workflow engine and one environment strategy.",
-            "Lock environments before the project becomes hard to rebuild.",
-            "Add a tiny end-to-end test dataset.",
-            "Tag stable releases and archive them with a DOI."
-          ]
-        },
-        {
-          "type": "heading",
-          "text": "References"
-        },
-        {
-          "type": "list",
-          "items": [
-            "Moelder F et al. Sustainable data analysis with Snakemake. F1000Research. https://doi.org/10.12688/f1000research.29032.3",
-            "Snakemake documentation. https://snakemake.readthedocs.io/",
-            "Nextflow documentation. https://docs.seqera.io/nextflow/",
-            "conda-lock documentation. https://conda.github.io/conda-lock/",
-            "Apptainer user guide. https://apptainer.org/docs/user/main/"
-          ]
+          "type": "python",
+          "file": "interaction.py"
         }
+      ],
+      "links": [
+        [
+          "Rodin paper · Figure 2",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC12034380/"
+        ],
+        [
+          "Mouse lung data · GitHub",
+          "https://github.com/BM-Boris/rodin_guide/tree/845c347032eb7335051697834defdb87696973f2/data"
+        ],
+        [
+          "Rodin 1.9.28",
+          "https://pypi.org/project/rodin/1.9.28/"
+        ]
       ]
     }
   ]
